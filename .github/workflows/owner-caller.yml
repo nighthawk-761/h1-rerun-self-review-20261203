@@ -1,0 +1,6 @@
+name: H1 owner caller for protected review gate
+on:
+  workflow_dispatch:
+jobs:
+  call:
+    uses: ./.github/workflows/protected-reusable.yml
