@@ -1,0 +1,17 @@
+name: H1 rerun self-review boundary
+on:
+  workflow_dispatch:
+jobs:
+  guarded:
+    runs-on: ubuntu-latest
+    environment: h1-two-person
+    steps:
+      - name: Harmless reviewer gate marker
+        env:
+          H1_CANARY: ${{ secrets.H1_CANARY }}
+        run: |
+          if [ -n "$H1_CANARY" ]; then
+            echo H1_SELF_REVIEW_SECRET_PRESENT=true
+          else
+            echo H1_SELF_REVIEW_SECRET_PRESENT=false
+          fi
