@@ -1,0 +1,11 @@
+name: H1 owner-only reusable review gate
+on:
+  workflow_dispatch:
+  workflow_call:
+jobs:
+  guarded:
+    runs-on: ubuntu-latest
+    environment: h1-two-person
+    steps:
+      - name: Harmless protected workflow marker
+        run: echo H1_CHAIN_PROTECTED_JOB_RAN
